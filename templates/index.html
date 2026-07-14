@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAD × MOS — Distributional vs Perceptual Metric Analysis</title>
+    <meta name="description" content="Interactive visualization system for analyzing the inconsistency between FAD (Fréchet Audio Distance) and MOS (Mean Opinion Score) in TTS systems.">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- ─── Header ────────────────────────────────────────────────── -->
+        <header class="header">
+            <div class="header-row">
+                <div>
+                    <h1>FAD × MOS Analysis</h1>
+                    <p class="subtitle">
+                        Distributional metric (FAD) vs. perceptual metric (MOS) inconsistency in TTS systems
+                        — Feature: wav2vec2-base · Reference: VCTK · Generated: BVCC
+                    </p>
+                </div>
+                <div class="dataset-selector" id="dataset-selector">
+                    <button class="dataset-btn active" data-value="bvcc">BVCC</button>
+                    <button class="dataset-btn" data-value="vctk">VCTK (ref)</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ─── Stats Cards ───────────────────────────────────────────── -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="label">Pearson r</div>
+                <div class="value negative" id="stat-pearson">—</div>
+                <div class="detail">FAD vs MOS correlation</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Spearman ρ</div>
+                <div class="value negative" id="stat-spearman">—</div>
+                <div class="detail">Rank correlation</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Outlier Ratio</div>
+                <div class="value" id="stat-outlier-ratio">—</div>
+                <div class="detail" id="stat-outlier-detail">FAD-MOS mismatch systems</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Total Systems</div>
+                <div class="value" id="stat-systems">—</div>
+                <div class="detail">BVCC TTS systems</div>
+            </div>
+        </div>
+
+        <!-- ─── Main Content ──────────────────────────────────────────── -->
+        <div class="main-grid detail-hidden" id="main-grid">
+
+            <!-- Scatter Plot -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <div class="chart-title">System-level FAD vs MOS</div>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot normal"></div>
+                            <span>Normal</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot outlier"></div>
+                            <span>Outlier</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot regression"></div>
+                            <span>Regression</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="scatter-plot">
+                    <div class="loading">Loading data…</div>
+                </div>
+            </div>
+
+            <!-- Detail Panel -->
+            <div class="detail-panel hidden" id="detail-panel">
+                <div class="detail-header">
+                    <h3>System Detail</h3>
+                    <button class="close-btn" onclick="closeDetail()" title="Close">✕</button>
+                </div>
+                <div class="detail-body" id="detail-body">
+                    <div class="empty-state">
+                        <div class="icon">🔍</div>
+                        <p>Click a point on the scatter plot to view system details</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ─── Correlation Report ────────────────────────────────────── -->
+        <div class="report-section">
+            <div class="report-header" id="report-header">
+                <h3>Correlation Report</h3>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="report-body" id="report-body">
+                <pre id="report-content">Loading report…</pre>
+            </div>
+        </div>
+
+        <!-- ─── Footer ────────────────────────────────────────────────── -->
+        <footer class="footer">
+            FAD × MOS Analysis System · wav2vec2-base embeddings · BVCC (generated) vs VCTK (reference)
+        </footer>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
